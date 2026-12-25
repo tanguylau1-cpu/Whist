@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Whist belge, le jeu de cartes à annonces pour quatre joueurs.">
+  <title>Whist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Whist</h1>
+    <p>
+      Le whist belge est un jeu de plis et d'annonces pour quatre joueurs.
+      Proposez une couleur, trouvez un partenaire ou tentez votre chance seul.
+    </p>
+    <a class="button" href="jeu.html">Commencer</a>
+    <button class="button button-secondary" id="open-rules" type="button">Règles du jeu</button>
+  </main>
+
+  <dialog id="rules" tabindex="-1" autofocus aria-labelledby="rules-title" closedby="any">
+    <h2 id="rules-title">Règles du whist belge</h2>
+
+    <h3>But du jeu</h3>
+    <p>Annoncer un contrat, seul ou à deux, puis le réussir en remportant le nombre de plis prévu. Les autres joueurs tentent de le faire échouer. Les équipes changent à chaque manche.</p>
+
+    <h3>Cartes</h3>
+    <ul>
+      <li>Quatre joueurs reçoivent 13 cartes chacun. De la plus forte à la plus faible : As, Roi, Dame, Valet, 10 … 2.</li>
+      <li>Ce sont les annonces qui fixent l'atout.</li>
+      <li>Le joueur à gauche du donneur parle en premier. Le donneur change à chaque manche, sauf si tout le monde passe.</li>
+    </ul>
+
+    <h3>Les annonces : premier tour</h3>
+    <p>Sauf en cas de trou, chacun parle à son tour, dans le sens horaire, et choisit parmi :</p>
+    <ul>
+      <li><strong>Proposer</strong> une couleur d'atout pour trouver un partenaire.</li>
+      <li><strong>Emballer</strong> : accepter une couleur déjà proposée et devenir le partenaire de ce joueur.</li>
+      <li><strong>Misère</strong> ou <strong>piccolo</strong>, seul et sans atout.</li>
+      <li><strong>Abondance</strong> : seul, au moins 9 plis avec l'atout de son choix. Elle s'annonce au premier tour, comme le solo chelem.</li>
+      <li><strong>Attendre</strong> : réservé au tout premier joueur, qui pourra ensuite seulement emballer ou passer.</li>
+      <li><strong>Passer</strong> : on ne parle plus de la manche.</li>
+    </ul>
+
+    <h3>Les annonces : tours suivants</h3>
+    <ul>
+      <li>Si personne n'a emballé votre proposition, vous pouvez jouer <strong>solo</strong>, à partir de 5 plis. Le solo est interdit au premier tour.</li>
+      <li>Une équipe ou un joueur dont le contrat a été dépassé peut surenchérir.</li>
+      <li>Chaque contrat doit dépasser le précédent. À contrat égal, l'ordre des couleurs est cœur, carreau, trèfle, pique, du plus fort au plus faible.</li>
+      <li>Exception : plusieurs joueurs peuvent annoncer une misère de même niveau, par exemple deux grandes misères. Chacun joue alors pour soi. Il en va de même pour le piccolo.</li>
+    </ul>
+
+    <h3>Les contrats</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Contrat</th><th scope="col">Objectif</th><th scope="col">Atout</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Emballage</th><td>8 plis ou plus, à deux</td><td>Couleur proposée</td><td>8, +3 par pli en plus, 30 pour les 13 plis</td></tr>
+          <tr><th scope="row">Solo</th><td>5, 6, 7 ou 8 plis</td><td>Au choix</td><td>3, 4, 5 ou 7, +1 par pli en plus jusqu'à 8</td></tr>
+          <tr><th scope="row">Petite misère</th><td>Aucun pli, après que chacun a écarté une carte</td><td>Sans</td><td>6</td></tr>
+          <tr><th scope="row">Piccolo</th><td>Exactement 1 pli</td><td>Sans</td><td>8</td></tr>
+          <tr><th scope="row">Abondance</th><td>9, 10 ou 11 plis</td><td>Au choix</td><td>10, 15 ou 20</td></tr>
+          <tr><th scope="row">Trou</th><td>8 ou 9 plis, à deux</td><td>Choisi par le détenteur du 4e as</td><td>16, ou 30 pour les 13 plis</td></tr>
+          <tr><th scope="row">Grande misère</th><td>Aucun pli</td><td>Sans</td><td>12</td></tr>
+          <tr><th scope="row">Grande misère étalée</th><td>Aucun pli, cartes visibles après le premier pli</td><td>Sans</td><td>24</td></tr>
+          <tr><th scope="row">Solo chelem</th><td>Les 13 plis</td><td>Au choix</td><td>60</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ordre complet, du plus faible au plus fort : emballage 8, solo 5, emballage 9, solo 6, emballage 10, solo 7, emballage 11, petite misère, emballage 12, solo 8, piccolo, emballage 13, abondance 9, trou 8, trou 9, grande misère, abondance 10, abondance 11, grande misère étalée, solo chelem.</p>
+
+    <h3>Le trou</h3>
+    <p>Un joueur qui reçoit trois as doit l'annoncer. Le détenteur du quatrième as devient son partenaire et choisit l'atout : la couleur de son as, avec 8 plis à faire, ou une autre couleur, avec 9 plis à faire. Les deux autres joueurs peuvent encore annoncer un contrat plus fort.</p>
+    <p>Avec les quatre as, l'atout est cœur, avec 8 plis à faire, et le partenaire est celui qui a le plus haut cœur restant.</p>
+
+    <h3>Jouer les plis</h3>
+    <ul>
+      <li>Le joueur à gauche du donneur entame. Exceptions : le demandeur entame en abondance et en solo chelem, le détenteur du quatrième as (ou du plus haut cœur) au trou.</li>
+      <li>Il faut fournir la couleur demandée si on en possède. Sinon, on joue la carte de son choix ; couper n'est jamais obligatoire.</li>
+      <li>L'atout le plus fort gagne le pli ; sans atout, la plus forte carte de la couleur demandée. Le gagnant entame le pli suivant.</li>
+    </ul>
+
+    <h3>Compter les points</h3>
+    <ul>
+      <li>À deux : chaque partenaire gagne la valeur du contrat et chaque adversaire la perd.</li>
+      <li>Seul : on reçoit la valeur de chacun des trois adversaires, soit trois fois les points.</li>
+      <li>À plusieurs misères : chacune est comptée séparément, comme si elle était jouée seule. Deux grandes misères réussies rapportent donc 36 − 12 = 24 points à chacun.</li>
+      <li>Si le contrat échoue, les mêmes points sont perdus. S'y ajoutent, par pli manquant, 3 points pour un emballage et 1 point pour un solo.</li>
+    </ul>
+
+    <h3>Variantes</h3>
+    <p>Les contrats, leur ordre et les points varient d'une région et d'une table à l'autre. Cette notice décrit les règles appliquées sur ce site.</p>
+
+    <form method="dialog">
+      <button class="button">Fermer</button>
+    </form>
+  </dialog>
+
+  <script>
+    const rules = document.getElementById("rules");
+    const openRules = () => {
+      rules.showModal();
+      rules.scrollTop = 0;
+    };
+    document.getElementById("open-rules").addEventListener("click", openRules);
+    // Lien « Règles » de la page de jeu
+    if (location.hash === "#regles") openRules();
+  </script>
+</body>
+</html>

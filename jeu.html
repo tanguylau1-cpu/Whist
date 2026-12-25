@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partie – Whist</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="jeu.css">
+</head>
+<body class="game">
+  <header>
+    <a href="index.html">← Quitter</a>
+    <p id="contract"></p>
+    <a href="index.html#regles" target="_blank">Règles</a>
+  </header>
+
+  <main class="table">
+    <h1 class="visually-hidden">Partie de whist</h1>
+    <div class="seat west" id="seat-1"></div>
+    <div class="seat north" id="seat-2"></div>
+    <div class="seat east" id="seat-3"></div>
+    <div class="seat south" id="seat-0"></div>
+  </main>
+
+  <div id="exposed"></div>
+  <p id="status" role="status"></p>
+  <button class="button" id="next" type="button" hidden></button>
+  <div id="bids" role="group" aria-label="Vos annonces" hidden></div>
+  <div id="hand" role="group" aria-label="Vos cartes"></div>
+
+  <aside id="history" hidden>
+    <h2>Annonces</h2>
+    <div id="log"></div>
+  </aside>
+
+  <script src="moteur.js"></script>
+  <script src="cartes.js"></script>
+  <script src="jeu.js"></script>
+</body>
+</html>
