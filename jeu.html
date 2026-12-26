@@ -11,30 +11,78 @@
   <header>
     <a href="index.html">← Quitter</a>
     <p id="contract"></p>
-    <a href="index.html#regles" target="_blank">Règles</a>
+    <details id="last-trick" hidden>
+      <summary></summary>
+      <div id="last-cards"></div>
+    </details>
   </header>
 
-  <main class="table">
-    <h1 class="visually-hidden">Partie de whist</h1>
-    <div class="seat west" id="seat-1"></div>
+  <aside>
+    <a href="index.html#regles" target="_blank">Règles</a>
+    <details id="history" hidden>
+      <summary>Annonces</summary>
+      <div id="log"></div>
+    </details>
+  </aside>
+
+  <section id="room" aria-label="Salon">
+    <div id="room-message">
+      <p id="room-text" role="status"></p>
+      <a class="button" id="room-back" href="index.html" hidden>Retour au menu</a>
+    </div>
+    <div id="room-lobby" hidden>
+      <h2>Salon <span id="room-code"></span></h2>
+      <button class="button button-secondary" id="room-copy" type="button">Copier le lien</button>
+      <ul id="room-seats"></ul>
+      <p id="room-hint" role="status"></p>
+      <button class="button" id="room-start" type="button" disabled>Lancer la partie</button>
+    </div>
+  </section>
+
+  <main>
+    <h1 class="logo">Whist<span class="visually-hidden"> : partie en cours</span></h1>
     <div class="seat north" id="seat-2"></div>
+    <div class="seat west" id="seat-1"></div>
     <div class="seat east" id="seat-3"></div>
-    <div class="seat south" id="seat-0"></div>
+    <div id="exposed"></div>
+    <div id="trick">
+      <div class="north" id="slot-2"></div>
+      <div class="west" id="slot-1"></div>
+      <div class="east" id="slot-3"></div>
+      <div class="south" id="slot-0"></div>
+    </div>
+    <div class="player">
+      <p id="status" role="status"></p>
+      <button class="button" id="next" type="button" hidden></button>
+      <div id="bids" role="group" aria-label="Vos annonces" hidden></div>
+      <div class="seat south" id="seat-0"></div>
+      <div id="hand" role="group" aria-label="Vos cartes"></div>
+    </div>
   </main>
 
-  <div id="exposed"></div>
-  <p id="status" role="status"></p>
-  <button class="button" id="next" type="button" hidden></button>
-  <div id="bids" role="group" aria-label="Vos annonces" hidden></div>
-  <div id="hand" role="group" aria-label="Vos cartes"></div>
-
-  <aside id="history" hidden>
-    <h2>Annonces</h2>
-    <div id="log"></div>
-  </aside>
+  <dialog id="scores" aria-labelledby="scores-title">
+    <h2 id="scores-title">Fin de la manche</h2>
+    <p id="scores-result"></p>
+    <table>
+      <thead>
+        <tr><th scope="col">Joueur</th><th scope="col">Manche</th><th scope="col">Total</th></tr>
+      </thead>
+      <tbody id="scores-rows"></tbody>
+    </table>
+    <p id="scores-wait">Le chef du salon lance la manche suivante.</p>
+    <div class="choices">
+      <button class="button" id="next-hand" type="button" autofocus>Manche suivante</button>
+      <a class="button button-secondary" href="index.html">Fin du jeu</a>
+    </div>
+  </dialog>
 
   <script src="moteur.js"></script>
   <script src="cartes.js"></script>
+  <script src="robots.js"></script>
+  <script src="partie.js"></script>
   <script src="jeu.js"></script>
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="reseau.js"></script>
+  <script src="salon.js"></script>
 </body>
 </html>

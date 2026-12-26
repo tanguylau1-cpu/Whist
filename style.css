@@ -144,3 +144,58 @@ dialog td {
   text-align: left;
   vertical-align: top;
 }
+
+/* Formulaire des salons */
+
+#room-dialog {
+  width: min(26rem, calc(100% - 2rem));
+}
+
+#room-dialog h2 {
+  margin-bottom: 0.5rem;
+}
+
+#room-form {
+  text-align: left;
+}
+
+#room-form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+#room-form label[hidden] {
+  display: none;
+}
+
+#room-form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid #14452f;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+}
+
+#room-form input:focus-visible {
+  outline: 3px solid #f2c14e;
+}
+
+#code {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+#room-form .button-secondary {
+  background: transparent;
+  color: #14452f;
+}
+
+#room-form .button-secondary:hover {
+  background: #14452f;
+  color: #f7f4ea;
+}

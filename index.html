@@ -14,9 +14,22 @@
       Le whist belge est un jeu de plis et d'annonces pour quatre joueurs.
       Proposez une couleur, trouvez un partenaire ou tentez votre chance seul.
     </p>
-    <a class="button" href="jeu.html">Commencer</a>
+    <a class="button" href="jeu.html">Jouer seul</a>
+    <button class="button" id="open-create" type="button">Créer un salon</button>
+    <button class="button" id="open-join" type="button">Rejoindre un salon</button>
     <button class="button button-secondary" id="open-rules" type="button">Règles du jeu</button>
   </main>
+
+  <dialog id="room-dialog" aria-labelledby="room-title">
+    <h2 id="room-title"></h2>
+    <p id="room-text"></p>
+    <form id="room-form">
+      <label>Votre nom <input id="name" required maxlength="14" autocomplete="nickname"></label>
+      <label id="code-field">Code du salon <input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <button class="button" id="room-submit"></button>
+      <button class="button button-secondary" id="room-cancel" type="button">Annuler</button>
+    </form>
+  </dialog>
 
   <dialog id="rules" tabindex="-1" autofocus aria-labelledby="rules-title" closedby="any">
     <h2 id="rules-title">Règles du whist belge</h2>
@@ -105,6 +118,58 @@
     document.getElementById("open-rules").addEventListener("click", openRules);
     // Lien « Règles » de la page de jeu
     if (location.hash === "#regles") openRules();
+
+    // Salons : le nom est retenu, puis la page de jeu établit la liaison.
+    const $ = (id) => document.getElementById(id);
+    const CODE_LENGTH = 6;
+    const cleanCode = (text) => text.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    let isJoining = false;
+
+    function openRoomForm(joining, code = "") {
+      isJoining = joining;
+      $("room-title").textContent = joining ? "Rejoindre un salon" : "Créer un salon";
+      $("room-text").textContent = joining
+        ? "Demandez le code à la personne qui a créé le salon."
+        : "Invitez jusqu'à trois personnes. Vous pourrez compléter la table avec des robots.";
+      $("room-submit").textContent = joining ? "Rejoindre" : "Créer";
+      $("code-field").hidden = !joining;
+      $("code").required = joining;
+      $("code").value = code;
+      $("code").setCustomValidity("");
+      $("name").setCustomValidity("");
+      $("name").value = localStorage.getItem("whist-nom") || "";
+      $("room-dialog").showModal();
+      ($("name").value && joining && !code ? $("code") : $("name")).focus();
+    }
+
+    $("open-create").addEventListener("click", () => openRoomForm(false));
+    $("open-join").addEventListener("click", () => openRoomForm(true));
+    $("room-cancel").addEventListener("click", () => $("room-dialog").close());
+    for (const id of ["name", "code"]) {
+      $(id).addEventListener("input", () => $(id).setCustomValidity(""));
+    }
+    $("room-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = $("name").value.trim();
+      const code = cleanCode($("code").value);
+      if (!name) {
+        $("name").setCustomValidity("Indiquez votre nom.");
+        $("name").reportValidity();
+        return;
+      }
+      if (isJoining && code.length !== CODE_LENGTH) {
+        $("code").setCustomValidity(`Le code compte ${CODE_LENGTH} caractères.`);
+        $("code").reportValidity();
+        return;
+      }
+      localStorage.setItem("whist-nom", name);
+      location.href = isJoining ? `jeu.html#salon=${code}` : "jeu.html#creer";
+    });
+
+    // Lien d'invitation, ou retour de la page de jeu pour indiquer son nom
+    const invitation = location.hash.match(/^#rejoindre=(.*)$/);
+    if (invitation) openRoomForm(true, cleanCode(invitation[1]).slice(0, CODE_LENGTH));
+    if (location.hash === "#creer") openRoomForm(false);
   </script>
 </body>
 </html>
