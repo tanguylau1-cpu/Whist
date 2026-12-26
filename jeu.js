@@ -175,7 +175,6 @@ function renderTable() {
   const { auction, log } = state;
   const playing = state.phase === "jeu" || state.phase === "ecart";
   const latest = log.length > 0 ? log[log.length - 1].seat : null;
-  document.body.classList.toggle("playing", playing);
   const best = state.trick.length === 4 ? Whist.winningPlay(state.trick, state.contract.suit) : null;
   for (let seat = 0; seat < 4; seat++) {
     const played = state.trick.find((p) => p.seat === seat);

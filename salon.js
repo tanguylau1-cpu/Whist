@@ -5,7 +5,8 @@
 let room = null;
 
 function playAlone() {
-  const names = ["Vous", "Ouest", "Nord", "Est"];
+  const names = ["Vous"];
+  while (names.length < 4) names.push(randomRobotName(names));
   const game = createGame({
     players: names.map((name, seat) => ({ name, robot: seat !== USER })),
     onChange: () => showView(game.viewFor(USER)),

@@ -32,21 +32,6 @@ html {
   color: #c1272d;
 }
 
-.logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -100%);
-  color: rgb(247 244 234 / 16%);
-  font-size: clamp(3rem, 8vw, 6rem);
-  font-weight: 400;
-  letter-spacing: 0.05em;
-}
-
-.playing .logo {
-  visibility: hidden;
-}
-
 /* Coins : contrat à gauche, règles et historique à droite */
 
 .game header,
@@ -737,10 +722,6 @@ html {
 
   .count {
     margin-left: 0;
-  }
-
-  .logo {
-    visibility: hidden;
   }
 
   .name {

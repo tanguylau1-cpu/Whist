@@ -27,3 +27,24 @@ const robotSvg = (() => {
   };
   return (seat) => `<svg viewBox="0 0 80 80" aria-hidden="true">${DRAWINGS[seat]}</svg>`;
 })();
+
+// Cent prénoms parmi les plus donnés en Europe ces vingt dernières années.
+// Sélection d'après les palmarès nationaux : il n'existe pas de classement européen officiel.
+const ROBOT_NAMES = [
+  "Emma", "Sofia", "Maria", "Anna", "Julia", "Olivia", "Mia", "Laura", "Sara", "Lucía", "Léa", "Chloé", "Alice",
+  "Giulia", "Martina", "Aurora", "Hannah", "Lena", "Lina", "Marie", "Nina", "Elena", "Eva", "Ella", "Amelia",
+  "Zuzanna", "Maja", "Zofia", "Charlotte", "Louise", "Camille", "Manon", "Inès", "Jade", "Clara", "Paula",
+  "Carla", "Alba", "Nora", "Ida", "Freya", "Isabella", "Emily", "Sophie", "Lily", "Grace", "Amélie",
+  "Matilde", "Beatriz", "Victoria", "Lucas", "Luca", "Noah", "Liam", "Leon", "Louis", "Hugo", "Jules",
+  "Gabriel", "Adam", "Arthur", "Raphaël", "Nathan", "Léo", "Ethan", "Paul", "Jonas", "Finn", "Felix",
+  "Maximilian", "Alexander", "Elias", "Ben", "Jakub", "Jan", "Antoni", "Szymon", "Filip", "David",
+  "Daniel", "Martin", "Mateo", "Pablo", "Alejandro", "Diego", "Álvaro", "Francesco", "Alessandro",
+  "Lorenzo", "Leonardo", "Matteo", "Andrea", "João", "Oliver", "Jack", "Harry", "George", "Thomas",
+  "William", "Oscar",
+];
+
+// Prénom au hasard, différent de ceux déjà autour de la table.
+function randomRobotName(taken) {
+  const free = ROBOT_NAMES.filter((name) => !taken.includes(name));
+  return free[Math.floor(Math.random() * free.length)];
+}

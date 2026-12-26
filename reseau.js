@@ -152,7 +152,7 @@ function openRoom(name, { onCode, onLobby, onView, onFail }) {
   return {
     addRobot(seat) {
       if (game || seats[seat]) return;
-      seats[seat] = { name: uniqueName(["Bip", "Pixel", "Turbo"][seat - 1]), robot: true };
+      seats[seat] = { name: randomRobotName(seats.map((player) => player && player.name)), robot: true };
       update();
     },
     remove(seat) {
